@@ -42,7 +42,7 @@ The website requests DM Sans and Manrope from Google Fonts in `index.html`; font
 
 Work-in-progress screenshots in `image/ongoing/seporsi-mie-ayam/` were supplied by the portfolio owner on 2 November 2026 for the unpublished project Seporsi Mie Ayam [Horror]. They are displayed through `js/data/ongoing-projects.js`, separately from published-game API snapshots. This records their submission, not independent verification of rights in every depicted element.
 
-The owner also supplied an Indekos (BAND) folder on 2 November 2026. Its ten images match files already in the building, UI, and visual-journal archives, so the current-work gallery references those files without storing duplicate copies. Its owner-designated thumbnail is first. Hotel Anomaly appears as published work still under development; its current-work card references the existing published-game snapshot and credits rather than inventing unpublished statistics or replacing the original description.
+The owner also supplied an Indekos (BAND) folder on 2 November 2026. Its ten images match files already in the building, UI, and visual-journal archives, so the current-work gallery references those files without storing duplicate copies. Its owner-designated thumbnail is first. Hotel Anomaly appears in the published games list, and its career entry uses the game link and credits from the published-game snapshot.
 
 | Files or location | Available provenance | Information still needed |
 | --- | --- | --- |

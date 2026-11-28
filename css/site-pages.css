@@ -44,6 +44,8 @@
 .internship-history .internship-studio p { color:var(--text); }
 .internship-contribution { margin-top:12px; color:var(--muted); font-size:15px; line-height:1.65; }
 .internship-contribution strong { display:block; color:var(--text); }
+.internship-contribution a { text-decoration:underline; text-underline-offset:.2em; }
+.internship-contribution a:hover, .internship-contribution a:focus-visible { color:var(--accent); }
 @media(max-width:640px) { .internship-studios { grid-template-columns:1fr; gap:12px; } .internship-heading h2 { font-size:23px; } }
 @media(prefers-reduced-motion:reduce) { .internship-studio>img,.internship-arrow { transition:none; } }
 .career-preview .eyebrow { font-size:14px; color:var(--muted); }

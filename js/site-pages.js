@@ -243,7 +243,10 @@
             </div>
             <span class="internship-arrow" aria-hidden="true">↗</span>
           </a>
-          ${project ? `<p class="internship-contribution"><strong>${esc(past.projectName)}</strong> ${esc(project.contribution[language])}</p>` : ''}
+          ${project ? `<p class="internship-contribution">
+            <strong><a href="${esc(project.url)}" target="_blank" rel="noopener noreferrer">${esc(past.projectName)}</a></strong>
+            ${esc(project.contribution[language])}
+          </p>` : ''}
         </article>`;
       }).join('');
       section.innerHTML = `<div class="internship-heading">${heading}</div><div class="internship-studios">${cards}</div>`;

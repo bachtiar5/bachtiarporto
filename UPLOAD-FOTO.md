@@ -23,4 +23,4 @@ Untuk pratinjau lokal, jalankan `npm ci` lalu `node scripts/sync-gallery.mjs` se
 
 Foto proyek yang sedang digarap disimpan di `image/ongoing/`. Judul, deskripsi, dan daftar fotonya diatur dalam `js/data/ongoing-projects.js`, terpisah dari galeri arsip dan statistik game rilis. Menambahkan foto ke folder ini saja belum mengubah daftar progres. Statistik proyek yang belum dipublikasikan ditampilkan sebagai `?` dan tidak ikut jumlah proyek rilis atau total kunjungan.
 
-Daftar pekerjaan aktif juga bisa merujuk foto yang sudah ada di arsip agar tidak dobel, seperti Indekos (BAND). Proyek yang sudah rilis tetapi masih dikembangkan, seperti Hotel Anomaly, memakai `publishedPlaceId` untuk mengambil statistik dan peran dari data game rilis yang sudah ada.
+Daftar pekerjaan aktif juga bisa merujuk foto yang sudah ada di arsip agar tidak dobel, seperti Indekos (BAND). Proyek yang sudah rilis dan masih kukerjakan bisa memakai `publishedPlaceId` untuk mengambil statistik dan peran dari data game rilis.

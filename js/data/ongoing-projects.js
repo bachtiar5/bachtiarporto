@@ -45,9 +45,5 @@ window.ongoingProjects = [
       "image/Archives/UiUx/Screenshot%202026-10-26%20163058.png",
       "image/Archives/UiUx/Screenshot%202026-10-26%20163109.png"
     ]
-  },
-  {
-    "id": "ongoing-hotel-anomaly",
-    "publishedPlaceId": "70575351571626"
   }
 ];
