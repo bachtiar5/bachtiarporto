@@ -114,7 +114,7 @@
       "body": "Memasuki 2026, Mie Ayam Sidoarjo mulai ramai di komunitas Roblox. Banyak YouTuber, kreator konten, dan developer ikut membantu mengenalkannya. Salah satunya IFQIYEH, yang membantu promosi supaya game ini menjangkau lebih banyak pemain. Dari sini aku mendapat kesempatan kolaborasi dengan The Morgue Shift, Bakso Malang Anomalies, dan Shopee.",
       "note": "The Morgue Shift dan Bakso Malang Anomalies adalah bagian dari kolaborasiku. Keduanya bukan game yang kubuat sendiri.",
       "highlight": "Bergabung dengan LOSI Studio",
-      "highlightBody": "Di tahun yang sama aku tetap mengerjakan game dan proyek freelance. Beberapa proyekku juga berhasil terjual. Aku lalu bergabung dengan LOSI Studio dan ikut mengembangkan Hotel Anomali bersama developer lain. Setahuku, LOSI Studio dimiliki Bang Windah dan Andi Lukito. Di sini aku mendapat pengalaman bekerja bersama tim studio."
+      "highlightBody": "Di tahun yang sama aku tetap mengerjakan game dan proyek freelance. Beberapa proyekku juga berhasil terjual. Aku lalu bergabung dengan LOSI Studio dan ikut mengembangkan Hotel Anomaly bersama developer lain. Setahuku, LOSI Studio dimiliki Bang Windah dan Andi Lukito. Di sini aku mendapat pengalaman bekerja bersama tim studio."
     },
     "en": {
       "title": "Mie Ayam, collaborations & LOSI",
@@ -122,7 +122,7 @@
       "body": "In 2026, Mie Ayam Sidoarjo began getting attention in the Roblox community. YouTubers, content creators, and developers helped introduce it to more people. One of them was IFQIYEH, who helped promote the game and reach more players. This led to opportunities to collaborate with The Morgue Shift, Bakso Malang Anomalies, and Shopee.",
       "note": "The Morgue Shift and Bakso Malang Anomalies were part of my collaboration experience. They were not games I made on my own.",
       "highlight": "Joining LOSI Studio",
-      "highlightBody": "That same year I continued making games and taking freelance projects. Some of my projects were sold. I then joined LOSI Studio and helped develop Hotel Anomali with other developers. As far as I know, LOSI Studio is owned by Bang Windah and Andi Lukito. This gave me experience working with a studio team."
+      "highlightBody": "That same year I continued making games and taking freelance projects. Some of my projects were sold. I then joined LOSI Studio and helped develop Hotel Anomaly with other developers. As far as I know, LOSI Studio is owned by Bang Windah and Andi Lukito. This gave me experience working with a studio team."
     }
   }
 ];
@@ -207,12 +207,47 @@
   $('#journey-next').addEventListener('click',()=>selectChapter(chapter+1));
 
   function renderInternships() {
-    const en=language==='en';
-    $$('[data-internship-status]').forEach(section=>{
+    const en = language === 'en';
+    for (const section of $$('[data-internship-status]')) {
+      const history = section.dataset.internshipStatus === 'past';
+      const studios = window.studioInternships.filter(studio => Boolean(studio.past) === history);
       cleanup(section);
-      section.setAttribute('aria-label',en?'Current internships':'Magang saat ini');
-      section.innerHTML=`<div class="internship-heading"><h2>${en?'Where I’m interning':'Lagi magang di'}</h2><span class="internship-active"><i aria-hidden="true"></i>${en?'Ongoing':'Sedang berjalan'}</span></div><div class="internship-studios">${window.studioInternships.map(studio=>`<a class="internship-studio" href="${esc(studio.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(studio.image)}" alt="${esc(studio.name)}" width="64" height="64" loading="lazy"><div><h3>${esc(studio.name)}</h3><span>@${esc(studio.handle)}</span><p>${en?'Active internship':'Magang aktif'}</p></div><span class="internship-arrow" aria-hidden="true">↗</span></a>`).join('')}</div>`;
-    });
+      section.hidden = studios.length === 0;
+      if (section.hidden) {
+        section.replaceChildren();
+        continue;
+      }
+
+      const activeLabel = en ? 'Active internship' : 'Magang aktif';
+      const completedLabel = en ? 'Internship ended' : 'Magang berakhir';
+      const heading = history
+        ? `<h2 id="internship-history-title">${en ? 'Internship experience' : 'Pengalaman magang'}</h2>`
+        : `<h2>${en ? 'Where I’m interning' : 'Lagi magang di'}</h2>
+           <span class="internship-active"><i aria-hidden="true"></i>${en ? 'Ongoing' : 'Sedang berjalan'}</span>`;
+      if (!history) section.setAttribute('aria-label', en ? 'Current internships' : 'Magang saat ini');
+
+      const cards = studios.map(studio => {
+        const past = studio.past;
+        const project = past && window.publishedProjects.projects.find(game => game.placeId === past.projectPlaceId);
+        const summary = past
+          ? `<p>${esc(past.role)} · ${completedLabel}</p>
+             <span>${esc(past.period[language])}</span>`
+          : `<p>${activeLabel}</p>`;
+        return `<article>
+          <a class="internship-studio" href="${esc(studio.url)}" target="_blank" rel="noopener noreferrer">
+            <img src="${esc(studio.image)}" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <h3>${esc(studio.name)}</h3>
+              <span>@${esc(studio.handle)}</span>
+              ${summary}
+            </div>
+            <span class="internship-arrow" aria-hidden="true">↗</span>
+          </a>
+          ${project ? `<p class="internship-contribution"><strong>${esc(past.projectName)}</strong> ${esc(project.contribution[language])}</p>` : ''}
+        </article>`;
+      }).join('');
+      section.innerHTML = `<div class="internship-heading">${heading}</div><div class="internship-studios">${cards}</div>`;
+    }
   }
   function translate() {
     language=document.documentElement.lang==='en'?'en':'id';
